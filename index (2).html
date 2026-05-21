@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Live Racing Battle</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'Poppins',sans-serif;
+background:linear-gradient(to bottom,#050505,#121212);
+color:white;
+overflow:hidden;
+}
+
+.header{
+width:100%;
+padding:18px;
+background:rgba(20,20,20,0.95);
+display:flex;
+justify-content:center;
+align-items:center;
+gap:12px;
+font-size:26px;
+font-weight:700;
+color:#ffd700;
+box-shadow:0 4px 20px rgba(0,0,0,0.5);
+}
+
+.live-dot{
+width:14px;
+height:14px;
+background:red;
+border-radius:50%;
+animation:pulse 1s infinite;
+}
+
+@keyframes pulse{
+0%{transform:scale(1);opacity:1;}
+50%{transform:scale(1.4);opacity:0.5;}
+100%{transform:scale(1);opacity:1;}
+}
+
+.container{
+padding:15px 0;
+}
+
+.track{
+position:relative;
+width:96%;
+height:105px;
+margin:14px auto;
+border-radius:20px;
+overflow:hidden;
+background:linear-gradient(90deg,#161616,#202020);
+border:2px solid rgba(255,255,255,0.08);
+}
+
+.country{
+position:absolute;
+left:18px;
+top:18px;
+font-size:21px;
+font-weight:700;
+}
+
+.support{
+position:absolute;
+left:20px;
+top:55px;
+font-size:13px;
+color:#b5b5b5;
+}
+
+.car{
+position:absolute;
+left:220px;
+top:20px;
+font-size:58px;
+cursor:pointer;
+transition:0.12s linear;
+user-select:none;
+}
+
+.finish-line{
+position:absolute;
+right:0;
+top:0;
+width:18px;
+height:100%;
+background:repeating-linear-gradient(
+white 0px,
+white 14px,
+black 14px,
+black 28px
+);
+}
+
+.footer{
+text-align:center;
+padding:18px;
+font-size:18px;
+color:#bbbbbb;
+}
+
+#winnerPopup{
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+width:88%;
+max-width:420px;
+background:linear-gradient(to bottom,#151515,#0d0d0d);
+padding:35px 25px;
+border-radius:28px;
+border:3px solid #ffd700;
+text-align:center;
+display:none;
+z-index:999;
+}
+
+#winnerPopup h1{
+font-size:42px;
+margin-bottom:14px;
+color:#ffd700;
+}
+
+#winnerName{
+font-size:30px;
+font-weight:700;
+color:#00ff84;
+margin-bottom:25px;
+}
+
+.restartBtn{
+padding:14px 28px;
+font-size:18px;
+font-weight:700;
+border:none;
+border-radius:14px;
+background:linear-gradient(90deg,#ffd700,#ffb700);
+color:black;
+cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="header">
+<div class="live-dot"></div>
+🎁 SEND GIFTS AND WIN YOUR COUNTRY 🏁
+</div>
+
+<div class="container">
+
+<div class="track">
+<div class="country">🇵🇰 Pakistan</div>
+<div class="support">Tap to support Pakistan</div>
+<div class="car" id="car1" onclick="moveCar(1)">🏎️</div>
+<div class="finish-line"></div>
+</div>
+
+<div class="track">
+<div class="country">🇦🇪 Dubai</div>
+<div class="support">Tap to support Dubai</div>
+<div class="car" id="car2" onclick="moveCar(2)">🚘</div>
+<div class="finish-line"></div>
+</div>
+
+<div class="track">
+<div class="country">🇸🇦 Saudi Arabia</div>
+<div class="support">Tap to support Saudi Arabia</div>
+<div class="car" id="car3" onclick="moveCar(3)">🚗</div>
+<div class="finish-line"></div>
+</div>
+
+<div class="track">
+<div class="country">🇮🇷 Iran</div>
+<div class="support">Tap to support Iran</div>
+<div class="car" id="car4" onclick="moveCar(4)">🚖</div>
+<div class="finish-line"></div>
+</div>
+
+<div class="track">
+<div class="country">🇬🇧 United Kingdom</div>
+<div class="support">Tap to support UK</div>
+<div class="car" id="car5" onclick="moveCar(5)">🚕</div>
+<div class="finish-line"></div>
+</div>
+
+</div>
+
+<div class="footer">
+Professional TikTok style live racing game 🚀
+</div>
+
+<div id="winnerPopup">
+<h1>🏆 WINNER</h1>
+<div id="winnerName"></div>
+<button class="restartBtn" onclick="restartRace()">Play Again</button>
+</div>
+
+<script>
+
+let positions=[220,220,220,220,220];
+let raceFinished=false;
+
+const countries=[
+"🇵🇰 Pakistan",
+"🇦🇪 Dubai",
+"🇸🇦 Saudi Arabia",
+"🇮🇷 Iran",
+"🇬🇧 United Kingdom"
+];
+
+function moveCar(car){
+
+if(raceFinished) return;
+
+let move=Math.floor(Math.random()*45)+18;
+
+positions[car-1]+=move;
+
+let carElement=document.getElementById('car'+car);
+
+carElement.style.left=positions[car-1]+'px';
+
+if(positions[car-1] > window.innerWidth-150){
+
+raceFinished=true;
+showWinner(car);
+
+}
+
+}
+
+function showWinner(car){
+
+let popup=document.getElementById('winnerPopup');
+let winnerName=document.getElementById('winnerName');
+
+winnerName.innerHTML=countries[car-1];
+
+popup.style.display='block';
+
+}
+
+function restartRace(){
+
+raceFinished=false;
+positions=[220,220,220,220,220];
+
+for(let i=1;i<=5;i++){
+
+document.getElementById('car'+i).style.left='220px';
+
+}
+
+document.getElementById('winnerPopup').style.display='none';
+
+}
+
+</script>
+
+</body>
+</html>
